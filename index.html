@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description"
+    content="StockX — Premium stock insights platform for Indian stock market research, fundamentals, sentiment analysis, and investment outlook.">
+  <meta name="theme-color" content="#6366f1">
+  <title>StockX — Stock Insights Platform</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+</head>
+
+<body>
+
+  <!-- Login Overlay (rendered by JS if not logged in) -->
+  <div id="login-root"></div>
+
+  <!-- Live Ticker Tape -->
+  <div class="live-ticker-bar" id="live-ticker-bar">
+    <div class="live-dot"></div>
+    <span class="live-label">LIVE</span>
+    <div class="ticker-scroll" id="live-ticker"></div>
+  </div>
+
+  <div class="app-layout" id="app-layout" style="display: none">
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">SX</div>
+        <span class="sidebar-brand">StockX</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-route="/" onclick="navigateTo('/')">
+          <span class="nav-icon">🏠</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" data-route="/market" onclick="navigateTo('/market')">
+          <span class="nav-icon">📊</span>
+          <span>Market Overview</span>
+        </a>
+        <a class="nav-item" data-route="/watchlist" onclick="navigateTo('/watchlist')">
+          <span class="nav-icon">⭐</span>
+          <span>Watchlist</span>
+        </a>
+        <a class="nav-item" data-route="/news" onclick="navigateTo('/news')">
+          <span class="nav-icon">📰</span>
+          <span>News Hub</span>
+        </a>
+        <a class="nav-item" data-route="/compare" onclick="navigateTo('/compare')">
+          <span class="nav-icon">⚖️</span>
+          <span>Compare</span>
+        </a>
+        <a class="nav-item" data-route="/education" onclick="navigateTo('/education')">
+          <span class="nav-icon">🎓</span>
+          <span>Learn</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="sidebar-user"></div>
+        <button class="theme-toggle" onclick="toggleTheme()">
+          <span>🌗</span>
+          <span>Theme</span>
+          <div class="theme-toggle-track">
+            <div class="theme-toggle-thumb"></div>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="page-header">
+        <div class="flex items-center gap-md">
+          <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+          <h2 class="page-title" id="page-title">Dashboard</h2>
+        </div>
+
+        <div class="flex items-center gap-md">
+          <div class="search-container" id="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="search-input"
+              placeholder="Search stocks by name, ticker, or sector..." autocomplete="off">
+            <div class="search-results" id="search-results"></div>
+          </div>
+          <button class="btn-user-avatar" id="user-avatar" onclick="toggleUserMenu()"></button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div id="app">
+        <!-- Content rendered by router -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" id="mobile-nav" style="display: none">
+    <div class="mobile-nav-items">
+      <button class="mobile-nav-item active" data-route="/" onclick="navigateTo('/')">
+        <span class="mobile-nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="mobile-nav-item" data-route="/market" onclick="navigateTo('/market')">
+        <span class="mobile-nav-icon">📊</span>
+        <span>Market</span>
+      </button>
+      <button class="mobile-nav-item" data-route="/compare" onclick="navigateTo('/compare')">
+        <span class="mobile-nav-icon">⚖️</span>
+        <span>Compare</span>
+      </button>
+      <button class="mobile-nav-item" data-route="/education" onclick="navigateTo('/education')">
+        <span class="mobile-nav-icon">🎓</span>
+        <span>Learn</span>
+      </button>
+      <button class="mobile-nav-item" data-route="/watchlist" onclick="navigateTo('/watchlist')">
+        <span class="mobile-nav-icon">⭐</span>
+        <span>Watch</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- User dropdown -->
+  <div class="user-dropdown" id="user-dropdown" style="display: none">
+    <div class="user-dropdown-header" id="user-dropdown-header"></div>
+    <a class="user-dropdown-item" onclick="navigateTo('/watchlist')">⭐ My Watchlist</a>
+    <a class="user-dropdown-item" onclick="navigateTo('/education')">🎓 Learn Investing</a>
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 4px 0">
+    <a class="user-dropdown-item" onclick="handleLogout()" style="color: var(--red)">🚪 Sign Out</a>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="js/firebase-init.js"></script>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/stockDetail.js"></script>
+  <script src="js/watchlist.js"></script>
+  <script src="js/newsHub.js"></script>
+  <script src="js/marketOverview.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/education.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
